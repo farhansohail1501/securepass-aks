@@ -17,6 +17,7 @@ spec:
       containers:
       - name: securepass
         image: securepassacr2026.azurecr.io/securepass:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 5000
         resources:
