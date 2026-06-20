@@ -38,6 +38,7 @@ stages:
       runOnce:
         deploy:
           steps:
+          - checkout: self
           - task: KubernetesManifest@1
             displayName: 'Deploy to AKS'
             inputs:
