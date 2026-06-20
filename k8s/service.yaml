@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: securepass-service
+  labels:
+    app: securepass
+spec:
+  type: LoadBalancer
+  selector:
+    app: securepass
+  ports:
+  - port: 80
+    targetPort: 5000
+    protocol: TCP

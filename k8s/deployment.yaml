@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: securepass-deployment
+  labels:
+    app: securepass
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: securepass
+  template:
+    metadata:
+      labels:
+        app: securepass
+    spec:
+      containers:
+      - name: securepass
+        image: securepassacr2026.azurecr.io/securepass:v1
+        ports:
+        - containerPort: 5000
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "250m"
+            memory: "256Mi"
