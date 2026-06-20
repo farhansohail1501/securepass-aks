@@ -34,12 +34,6 @@ stages:
     pool:
       vmImage: 'ubuntu-latest'
     steps:
-    - task: replacetokens@5
-      displayName: 'Replace image tag in manifest'
-      inputs:
-        targetFiles: 'k8s/deployment.yaml'
-        tokenPattern: 'rm'
-
     - task: KubernetesManifest@1
       displayName: 'Deploy to AKS'
       inputs:
