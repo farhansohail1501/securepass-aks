@@ -1,0 +1,23 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  acrConnection: 'securepass-acr-connection'
+  acrName: 'securepassacr2026.azurecr.io'
+  imageName: 'securepass'
+  tag: '$(Build.BuildId)'
+
+steps:
+- task: Docker@2
+  displayName: 'Build and Push image to ACR'
+  inputs:
+    containerRegistry: '$(acrConnection)'
+    repository: '$(imageName)'
+    command: 'buildAndPush'
+    Dockerfile: '**/Dockerfile'
+    tags: |
+      $(tag)
+      latest
