@@ -1,27 +1,30 @@
 trigger:
 - main
 
-pool:
-  vmImage: 'ubuntu-latest'
-
 variables:
   acrConnection: 'securepass-acr-connection'
-  acrName: 'securepassacr2026.azurecr.io'
+  aksConnection: 'securepass-aks-connection'
   imageName: 'securepass'
   tag: '$(Build.BuildId)'
 
-steps:
-- task: Docker@2
-  displayName: 'Build and Push image to ACR'
-  inputs:
-    containerRegistry: '$(acrConnection)'
-    repository: '$(imageName)'
-    command: 'buildAndPush'
-    Dockerfile: '**/Dockerfile'
-    tags: |
-      $(tag)
-      latest
-
+stages:
+- stage: Build
+  displayName: 'Build and Push'
+  jobs:
+  - job: BuildJob
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - task: Docker@2
+      displayName: 'Build and Push image to ACR'
+      inputs:
+        containerRegistry: '$(acrConnection)'
+        repository: '$(imageName)'
+        command: 'buildAndPush'
+        Dockerfile: '**/Dockerfile'
+        tags: |
+          $(tag)
+          latest
 
 - stage: Deploy
   displayName: 'Deploy to AKS'
