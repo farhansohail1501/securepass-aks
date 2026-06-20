@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: securepass
-        image: securepassacr2026.azurecr.io/securepass:v1
+        image: securepassacr2026.azurecr.io/securepass:#{Build.BuildId}#
         ports:
         - containerPort: 5000
         resources:
