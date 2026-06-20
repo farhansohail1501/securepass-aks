@@ -21,3 +21,29 @@ steps:
     tags: |
       $(tag)
       latest
+
+
+- stage: Deploy
+  displayName: 'Deploy to AKS'
+  dependsOn: Build
+  jobs:
+  - job: DeployJob
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - task: replacetokens@5
+      displayName: 'Replace image tag in manifest'
+      inputs:
+        targetFiles: 'k8s/deployment.yaml'
+        tokenPattern: 'rm'
+
+    - task: KubernetesManifest@1
+      displayName: 'Deploy to AKS'
+      inputs:
+        action: 'deploy'
+        connectionType: 'kubernetesServiceConnection'
+        kubernetesServiceConnection: '$(aksConnection)'
+        namespace: 'default'
+        manifests: |
+          k8s/deployment.yaml
+          k8s/service.yaml
